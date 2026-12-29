@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Note by Note | Piano reading practice</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="music.js"></script>
+  <script defer src="keyboard.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="chords.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="midi.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="Note by Note home">
+        <span class="brand-mark" aria-hidden="true">♫</span>
+        <span>note<span class="brand-light">by</span>note<span class="brand-dot">.</span></span>
+      </a>
+      <span class="header-label"><span class="status-dot"></span> YOUR PRACTICE SPACE</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE PRACTICE, EVERY DAY</p>
+          <h1>Learn to read music,<br><em>one note at a time.</em></h1>
+          <p class="intro-copy">A quieter way to build your sight-reading confidence. Take your time, trust your eyes, and keep going.</p>
+        </div>
+        <div class="intro-decoration" aria-hidden="true">
+          <span>♪</span><span>♫</span><span>♩</span>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Note reading exercise">
+        <div class="practice-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">THE PRACTICE ROOM</p>
+              <h2 id="practice-title">Name that note <span aria-hidden="true">✳</span></h2>
+            </div>
+            <span id="exercise-tag" class="exercise-tag">SINGLE NOTES</span>
+          </div>
+
+          <div class="midi-panel">
+            <div class="midi-actions">
+              <button type="button" id="midi-connect" class="hint-button">Connect piano</button>
+              <button type="button" id="midi-disconnect" class="hint-button" hidden>Disconnect</button>
+            </div>
+            <label id="midi-input-label" class="midi-input-label" hidden>PIANO INPUT
+              <select id="midi-input"></select>
+            </label>
+            <p id="midi-status" role="status" aria-live="polite">Connect a MIDI piano to play notes, or use the buttons below.</p>
+          </div>
+
+          <div class="exercise-control">
+            <span class="control-label" id="exercise-label">CHOOSE AN EXERCISE</span>
+            <div class="segmented" role="group" aria-labelledby="exercise-label">
+              <button type="button" class="mode-button active" data-mode="notes" aria-pressed="true">Random notes</button>
+              <button type="button" class="mode-button" data-mode="scale" aria-pressed="false">Practice scales</button>
+              <button type="button" class="mode-button" data-mode="chords" aria-pressed="false">Practice chords</button>
+              <button type="button" class="mode-button" data-mode="measure" aria-pressed="false">Measures</button>
+            </div>
+          </div>
+          <div id="scale-control" class="scale-control" hidden>
+            <span class="control-label" id="scale-label">CHOOSE A SCALE</span>
+            <div class="segmented" role="group" aria-labelledby="scale-label">
+              <button type="button" class="scale-button active" data-scale="C" aria-pressed="true">C major</button>
+              <button type="button" class="scale-button" data-scale="D" aria-pressed="false">D major</button>
+              <button type="button" class="scale-button" data-scale="Bb" aria-pressed="false">B♭ major</button>
+            </div>
+          </div>
+          <div id="reading-practice">
+          <div class="controls">
+            <div>
+              <span class="control-label" id="clef-label">CHOOSE YOUR CLEF</span>
+              <div class="segmented" role="group" aria-labelledby="clef-label">
+                <button type="button" class="clef-button active" data-clef="treble" aria-pressed="true">Treble</button>
+                <button type="button" class="clef-button" data-clef="bass" aria-pressed="false">Bass</button>
+                <button type="button" class="clef-button" data-clef="both" aria-pressed="false">Both</button>
+              </div>
+            </div>
+            <button type="button" id="hint-button" class="hint-button"><span aria-hidden="true">✧</span> Show a hint</button>
+          </div>
+
+          <div class="score-area">
+            <div class="score-topline"><span id="clef-name">TREBLE CLEF</span><span id="exercise-direction">WHAT NOTE IS THIS?</span></div>
+            <svg id="staff" viewBox="0 0 600 220" role="img" aria-label="A note on the treble clef staff">
+              <g id="staff-lines"></g>
+              <g id="clef-symbol" aria-hidden="true"></g>
+              <g id="key-signature" aria-hidden="true"></g>
+              <g id="measure-symbols" aria-hidden="true"></g>
+              <g id="note-symbol" aria-hidden="true"></g>
+            </svg>
+            <p id="hint" class="hint-text" hidden></p>
+            <p id="score-caption" class="score-caption">Look at the note, then choose its letter below.</p>
+          </div>
+
+          <div class="answer-area">
+            <div class="answer-heading"><span>YOUR ANSWER</span><span class="keyboard-hint">TIP: USE YOUR KEYBOARD A–G</span></div>
+            <div class="answers" aria-label="Choose the note name">
+              <button type="button" class="answer" data-note="C">C</button>
+              <button type="button" class="answer" data-note="D">D</button>
+              <button type="button" class="answer" data-note="E">E</button>
+              <button type="button" class="answer" data-note="F">F</button>
+              <button type="button" class="answer" data-note="G">G</button>
+              <button type="button" class="answer" data-note="A">A</button>
+              <button type="button" class="answer" data-note="B">B</button>
+            </div>
+            <div class="feedback-row">
+              <p id="feedback" aria-live="polite">Ready when you are.</p>
+              <button type="button" id="next-button" class="next-button" hidden>Next note <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          </div>
+
+          <section id="scale-guide" class="scale-guide" aria-label="Guided scale practice" hidden>
+            <p class="guide-intro">Play up and back down, playing the top note once. Start slowly; try each hand separately before playing together. Finger 1 is your thumb; 5 is your little finger.</p>
+            <div class="guide-options">
+              <div>
+                <span class="control-label" id="hand-label">HAND</span>
+                <div class="segmented" role="group" aria-labelledby="hand-label">
+                  <button type="button" class="guide-option active" data-hand="right" aria-pressed="true">Right</button>
+                  <button type="button" class="guide-option" data-hand="left" aria-pressed="false">Left</button>
+                  <button type="button" class="guide-option" data-hand="both" aria-pressed="false">Both together</button>
+                </div>
+              </div>
+            </div>
+            <div class="score-area guide-score">
+              <div class="score-topline"><span id="guide-clef"></span><span id="guide-progress"></span></div>
+              <p id="guide-primary-label" class="guide-staff-label" hidden>RIGHT HAND</p>
+              <svg id="guide-staff" viewBox="0 0 600 245" role="img"></svg>
+              <p id="guide-secondary-label" class="guide-staff-label" hidden>LEFT HAND</p>
+              <svg id="guide-staff-second" viewBox="0 0 600 245" role="img" hidden></svg>
+              <p class="score-caption">The staff switches to descending after the top note. Finger numbers are shown below.</p>
+            </div>
+            <div class="guide-current" aria-live="polite">
+              <span id="guide-current-note"></span>
+              <span id="guide-current-finger"></span>
+            </div>
+            <div id="guide-current-second" class="guide-current" aria-live="polite" hidden>
+              <span id="guide-second-note"></span>
+              <span id="guide-second-finger"></span>
+            </div>
+            <p id="guide-midi-feedback" class="guide-midi-feedback" aria-live="polite"></p>
+            <div id="piano-keyboard" class="piano-keyboard" role="img"></div>
+            <p id="guide-keyboard-caption" class="guide-caption"></p>
+            <div id="piano-keyboard-second" class="piano-keyboard" role="img" hidden></div>
+            <p id="guide-keyboard-second-caption" class="guide-caption" hidden></p>
+            <div class="guide-navigation">
+              <button type="button" id="guide-previous" class="hint-button">← Previous</button>
+              <button type="button" id="guide-restart" class="hint-button">Start again</button>
+              <button type="button" id="guide-next" class="next-button">Next note →</button>
+            </div>
+            <p class="guide-advice">Try a few slow, even repetitions, then switch hands. Once comfortable, look away and try it from memory. Stop if anything feels painful.</p>
+            <p class="guide-advice">Use Next note to advance manually, or connect a MIDI piano to check notes automatically. Fingering cannot be detected over MIDI.</p>
+          </section>
+
+          <section id="chord-guide" class="scale-guide" aria-label="Guided chord practice" hidden>
+            <p class="guide-intro">Practice three major chords in the selected key, each with its root repeated an octave higher. Play the highlighted notes together, one hand at a time.</p>
+            <div class="guide-options">
+              <div>
+                <span class="control-label" id="chord-label">CHOOSE A CHORD</span>
+                <div class="segmented" role="group" aria-labelledby="chord-label">
+                  <button type="button" class="chord-choice active" data-chord="I" aria-pressed="true"></button>
+                  <button type="button" class="chord-choice" data-chord="IV" aria-pressed="false"></button>
+                  <button type="button" class="chord-choice" data-chord="V" aria-pressed="false"></button>
+                </div>
+              </div>
+              <div>
+                <span class="control-label" id="chord-hand-label">HAND</span>
+                <div class="segmented" role="group" aria-labelledby="chord-hand-label">
+                  <button type="button" class="chord-hand active" data-chord-hand="right" aria-pressed="true">Right</button>
+                  <button type="button" class="chord-hand" data-chord-hand="left" aria-pressed="false">Left</button>
+                </div>
+              </div>
+            </div>
+            <div class="score-area guide-score">
+              <div class="score-topline"><span id="chord-clef"></span><span id="chord-name"></span></div>
+              <svg id="chord-staff" viewBox="0 -50 600 260" role="img"></svg>
+              <p class="score-caption">The key signature applies to every note in the chord.</p>
+            </div>
+            <p id="chord-notes" class="chord-notes"></p>
+            <p id="chord-fingers" class="guide-caption"></p>
+            <div id="chord-keyboard" class="piano-keyboard" role="img"></div>
+            <p id="chord-keyboard-caption" class="guide-caption"></p>
+            <p id="chord-feedback" class="guide-midi-feedback" aria-live="polite">Connect a MIDI piano to check your chord.</p>
+            <p class="guide-advice">With MIDI connected, hold the four displayed notes at the same time. Release them before playing again. Finger 1 is your thumb and 5 your little finger; fingering is only a suggestion.</p>
+          </section>
+        </div>
+
+        <aside class="sidebar">
+          <div class="side-card progress-card">
+            <p class="section-kicker">YOUR SESSION</p>
+            <h2>Small steps add up.</h2>
+            <p class="side-copy">Every note is a little progress. Keep going at your own pace.</p>
+            <div class="stats">
+              <div><strong id="correct-count">0</strong><span>CORRECT</span></div>
+              <div><strong id="attempt-count">0</strong><span>ANSWERED</span></div>
+            </div>
+            <p class="timing-stat">LAST RESPONSE <strong id="last-time">—</strong></p>
+            <p class="adaptive-copy">Notes that take longer appear more often. Timing and progress stay in this session.</p>
+            <button id="reset-button" class="reset-button" type="button">↻ &nbsp; Reset session</button>
+          </div>
+          <div class="side-card tip-card">
+            <div class="tip-icon" aria-hidden="true">✳</div>
+            <p class="section-kicker">A LITTLE REMINDER</p>
+            <h2>It’s okay to take your time.</h2>
+            <p class="side-copy">Start by finding the clef. Then count the lines and spaces from a note you know.</p>
+            <div class="tip-divider"></div>
+            <p class="tip-signoff">Practice makes progress <span aria-hidden="true">♥</span></p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <footer><span>MADE FOR THE JOY OF LEARNING</span><span>One note at a time. ♫</span></footer>
+  </div>
+</body>
+</html>
